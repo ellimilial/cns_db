@@ -1,6 +1,8 @@
+.DS_Store
 .idea
 data/ChEMBL/*.gz
 data/DrugBank/_drugbank_session.sqlite
+data/DrugBank/drugbank_data.csv
 b3db_kc/caches/*
 __pycache__
 .DSS,tore
