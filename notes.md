@@ -1,6 +1,6 @@
 # CNS-DB
 
-
+Some notes taken during the literature review and dependency tracking. 
 
 ###############################
 QSAR Modeling of the Blood–Brain Barrier Permeability for Diverse Organic Compounds

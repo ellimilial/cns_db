@@ -1,0 +1,43 @@
+[project]
+name = "cns-db-notebooks"
+version = "0.1.0"
+description = "Reproducible environment for the CNS-DB analysis notebooks"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "chembl-structure-pipeline~=1.2.2",
+    "datamol~=0.12.5",
+    "gplearn~=0.4.2",
+    "hyperopt~=0.2.7",
+    "imbalanced-learn~=0.13.0",
+    "ipykernel~=6.29",
+    "jupyterlab~=4.3",
+    "matplotlib==3.10.1",
+    "matplotlib-venn==1.1.2",
+    "molfeat~=0.10.1",
+    "nonconformist @ git+https://github.com/donlnz/nonconformist@c32760d82c9c4621a9a241b013a6f89e65e06059",
+    "numba==0.61.0",
+    "numpy==1.26.4",
+    "optuna~=4.3",
+    "pandas~=2.1.4",
+    "plotly~=5.18",
+    "rdkit~=2025.3.2",
+    "requests==2.33.1",
+    "requests-cache~=1.2.1",
+    "scikit-learn~=1.6.1",
+    "scipy~=1.11.1",
+    "seaborn~=0.13.2",
+    "setuptools==80.9.0",
+    "shap==0.47.2",
+    "smogn~=0.1.2",
+    "sqlitedict==2.1.0",
+    "statsmodels==0.14.4",
+    "torch==2.2.2",
+    "tqdm==4.67.1",
+    "twinning==1.0.1",
+    "xgboost~=3.0.2",
+    "xlrd~=2.0.1",
+    "xmltodict~=0.14.2",
+]
+
+[tool.uv]
+package = false

@@ -1,4 +1,5 @@
 import logging
+import os
 from functools import cache
 from pathlib import Path
 
@@ -10,6 +11,7 @@ from molfeat.trans import FPVecTransformer
 from rdkit.Chem import rdFingerprintGenerator, Descriptors
 
 LOGGER = logging.getLogger(__file__)
+NOTEBOOK_N_JOBS = max(1, int(os.environ.get("CNS_DB_N_JOBS", "1")))
 
 COLOUR_CNSDB = "#0072B2"
 COLOUR_B3DB = "#D55E00"
@@ -165,13 +167,15 @@ def get_chembl_small_molecules_with_descriptors(min_max_phase=0, descriptors=["d
         "cx_logp": "chemaxon_logp",
         "cx_most_bpka": "chemaxon_pka_b",
     })
+    df["pka_b_imputed"] = df["chemaxon_pka_b"].isna()
     with datamol.without_rdkit_log():
         for dt in descriptors:
-            tr = FPVecTransformer(kind=dt, dtype=float, n_jobs=16, verbose=False)
+            tr = FPVecTransformer(kind=dt, dtype=float, n_jobs=NOTEBOOK_N_JOBS, verbose=False)
             _d = pd.DataFrame(tr(df["mol"]), columns=[f"{dt}_{c}" for c in tr.columns])
             df = df.join(_d)
+    df = df.loc[:, ~df.columns.duplicated()].copy()
     _pre_removal = len(df)
-    df = df[pd.notna(df["chemaxon_logd"])]
+    df = df[df[["chemaxon_logd", "chemaxon_logp"]].notna().all(axis=1)]
     LOGGER.warning(f"Discarded {_pre_removal - len(df)} molecules without logD or logP specified. {len(df)} remaining.")
     LOGGER.warning(
         f"Imputing {sum(pd.isna(df.chemaxon_pka_b))} missing most basic group pKa with 0. Used here to allow data exploration as some of the algorithms cannot work on missing values.")

@@ -3,9 +3,11 @@
 data/ChEMBL/*.gz
 data/DrugBank/_drugbank_session.sqlite
 data/DrugBank/drugbank_data.csv
-b3db_kc/caches/*
+cns_db/caches/*
 __pycache__
 .DSS,tore
+diagnostics
+cns_db/figures/_unused
 [core]
 	repositoryformatversion = 0
 	filemode = true
