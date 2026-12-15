@@ -8,6 +8,8 @@ __pycache__
 .DSS,tore
 diagnostics
 cns_db/figures/_unused
+/cns_db/figures/netilmicin_structure_comparison.png
+/cns_db/figures/netilmicin_structure_comparison.svg
 [core]
 	repositoryformatversion = 0
 	filemode = true
